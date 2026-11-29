@@ -2,7 +2,7 @@
 
 This default guide applies to every public repository of this account that has no `CONTRIBUTING.md` of its own. A repository's own README, AGENTS.md and contributing guide take precedence.
 
-These projects are maintained on a best-effort basis by one person, so small, focused changes are the easiest to review and merge.
+These projects are maintained on a best-effort basis by one person, so small, focused changes are the easiest to review and merge. The maintainer decides scope, architecture, and releases.
 
 ## Before you start
 
