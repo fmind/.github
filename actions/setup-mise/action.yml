@@ -2,6 +2,9 @@
 name: Set up mise
 description: Install the pinned mise and the locked tools one job needs
 inputs:
+  version:
+    description: Pinned mise version to install
+    default: "2026.11.15"
   tools:
     description: Space-separated tools to install; empty installs every tool in mise.toml
     default: ""
@@ -14,7 +17,7 @@ runs:
     - name: Install mise and locked tools
       uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
       with:
-        version: 2026.11.14
+        version: ${{ inputs.version }}
         install_args: --locked ${{ inputs.tools }}
         cache: ${{ inputs.cache }}
         # Only a full cached install writes the cache so partial or uncached release jobs never overwrite it.
