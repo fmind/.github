@@ -1,0 +1,15 @@
+# Docs: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
+# Security updates only: open-pull-requests-limit: 0 disables version PRs while keeping grouped security alerts.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/", "/actions/*"]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    commit-message:
+      prefix: "fix(deps)"
+    groups:
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]

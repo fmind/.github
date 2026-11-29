@@ -1,0 +1,5 @@
+# Docs: https://jactionlint.jdx.dev/config
+profile: pedantic
+rules:
+  # dependabot.yml uses security-updates-only mode (open-pull-requests-limit: 0).
+  dependabot-missing-actions-update: off
