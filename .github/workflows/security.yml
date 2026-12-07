@@ -13,7 +13,7 @@ jobs:
     name: Full-history and online audit
     permissions:
       contents: read
-    uses: $/.github/workflows/mise-security.yml
+    uses: ./.github/workflows/mise-security.yml # jactionlint ignore=self-repository
     with:
       tools: betterleaks jactionlint shellcheck
       run-network: false

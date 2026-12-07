@@ -54,11 +54,13 @@ jobs:
           persist-credentials: false
       - name: Install mise and security tools
         id: setup
-        uses: $/actions/setup-mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           version: ${{ inputs.mise-version }}
-          tools: ${{ inputs.tools }}
+          install_args: --locked -- ${{ inputs.tools }}
           cache: ${{ inputs.cache }}
+          cache_save: ${{ inputs.cache && inputs.tools == '' && hashFiles('mise.lock', '.mise.lock', '.config/mise/mise.lock') != '' }}
+          cache_key: "{{cache_key_prefix}}-{{platform}}-{{version}}-p{{cache_period}}-${{ hashFiles('mise.lock', '.mise.lock', '.config/mise/mise.lock') }}"
       - name: Scan complete Git history
         run: mise run check:leaks:full
       - name: Audit locked dependencies
