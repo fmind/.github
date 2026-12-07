@@ -2,11 +2,14 @@ name: CI
 on:
   workflow_dispatch:
 permissions: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
 defaults:
   run:
     shell: bash
 jobs:
   ping:
+    name: Ping
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
