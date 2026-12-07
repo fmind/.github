@@ -1,0 +1,11 @@
+# Docs: https://git-scm.com/docs/gitignore
+# Preventive local secret, override, and agent-state excludes.
+.env
+.env.*
+mise.local.toml
+mise.*.local.toml
+/.agents/prompts/
+/.agents/tmp/
+/.claude/
+/.gemini/
+/.pi/

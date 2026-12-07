@@ -1,0 +1,19 @@
+# Docs: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+name: Security
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: security
+  cancel-in-progress: true
+jobs:
+  scan:
+    name: Full-history and online audit
+    permissions:
+      contents: read
+    uses: $/.github/workflows/mise-security.yml
+    with:
+      tools: betterleaks jactionlint shellcheck
+      run-network: false

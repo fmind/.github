@@ -1,5 +1,10 @@
 # Docs: https://jactionlint.jdx.dev/config
 profile: pedantic
 rules:
-  # dependabot.yml uses security-updates-only mode (open-pull-requests-limit: 0).
+  # dependabot.yml sets open-pull-requests-limit: 0 for security-updates-only mode;
+  # upgrade-tools owns routine version bumps. Because disabling this rule also silences
+  # missing composite-action paths, verify directories: ["/", "/actions/**/*"] in
+  # .github/dependabot.yml whenever adding actions under actions/.
   dependabot-missing-actions-update: off
+  missing-version-comment: error
+  mutable-runner-label: error

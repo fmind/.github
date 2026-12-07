@@ -4,7 +4,7 @@ description: Install the pinned mise and the locked tools one job needs
 inputs:
   version:
     description: Pinned mise version to install
-    default: "2026.11.15"
+    default: "2026.12.3"
   tools:
     description: Space-separated tools to install; empty installs every tool in mise.toml
     default: ""
@@ -15,12 +15,12 @@ runs:
   using: composite
   steps:
     - name: Install mise and locked tools
-      uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+      uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       with:
         version: ${{ inputs.version }}
-        install_args: --locked ${{ inputs.tools }}
+        install_args: --locked -- ${{ inputs.tools }}
         cache: ${{ inputs.cache }}
-        # Only a full cached install writes the cache so partial or uncached release jobs never overwrite it.
-        cache_save: ${{ inputs.cache == 'true' && inputs.tools == '' }}
+        # Only a full cached install with a lockfile writes the cache so partial, uncached, or pre-checkout jobs never overwrite it.
+        cache_save: ${{ inputs.cache == 'true' && inputs.tools == '' && hashFiles('mise.lock', '.mise.lock', '.config/mise/mise.lock') != '' }}
         # Key tools on the lockfile only so task edits in mise.toml do not trigger fresh downloads.
-        cache_key: "{{cache_key_prefix}}-{{platform}}-{{version}}-p{{cache_period}}-${{ hashFiles('mise.lock') }}"
+        cache_key: "{{cache_key_prefix}}-{{platform}}-{{version}}-p{{cache_period}}-${{ hashFiles('mise.lock', '.mise.lock', '.config/mise/mise.lock') }}"

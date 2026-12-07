@@ -1,0 +1,52 @@
+# Docs: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions: {}
+defaults:
+  run:
+    shell: bash
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+env:
+  MISE_LOCKED: "1"
+jobs:
+  ci:
+    name: Canonical gate
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install mise and locked tools
+        uses: $/actions/setup-mise
+      - name: Run repository gate
+        run: mise run all
+      - name: Verify working tree is clean
+        run: git status --short && [ -z "$(git status --porcelain)" ]
+  setup-mise-partial:
+    name: Partial uncached setup-mise
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install action linters without cache
+        uses: $/actions/setup-mise
+        with:
+          tools: jactionlint shellcheck
+          cache: false
+      - name: Verify partial toolchain
+        run: mise run check:actions

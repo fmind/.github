@@ -1,0 +1,91 @@
+# :schema https://mise.jdx.dev/schema/mise.json
+# Docs: https://mise.jdx.dev/configuration.html
+
+# Fail early on a mise older than the default pinned in actions/setup-mise/action.yml.
+min_version = "2026.12.3"
+
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
+minimum_release_age = "2d"
+
+[tool_config]
+locked = true
+
+[settings.task]
+run_auto_install = false
+# Preserve child output; MISE_TASK_QUIET=false restores execution messages.
+quiet = true
+
+[task_config]
+dir = "{{config_root}}"
+
+[tools]
+betterleaks = "1.10.1"
+dprint = "0.66.1"
+jactionlint = "2.7.0"
+lefthook = "2.3.1"
+shellcheck = "0.12.0"
+
+[tasks.all]
+alias = "a"
+description = "Run all static checks without modifying files"
+depends = ["check"]
+
+[tasks.install]
+alias = "i"
+description = "Install local Git hooks"
+run = "lefthook install"
+
+[tasks.format]
+alias = "f"
+description = "Format JSON, Markdown, TOML, and YAML files"
+depends = ["format:dprint"]
+
+[tasks."format:dprint"]
+description = "Format JSON, Markdown, TOML, and YAML with dprint"
+# Lefthook appends {staged_files}; the flag keeps an empty list from exiting 14.
+run = "dprint fmt --allow-no-files"
+
+[tasks.check]
+alias = "c"
+description = "Run all static checks in parallel"
+depends = ["check:local"]
+
+[tasks."check:local"]
+description = "Run offline static checks"
+depends = ["check:actions", "check:format", "check:leaks", "check:tasks"]
+
+[tasks."check:actions"]
+alias = "ca"
+description = "Lint GitHub Actions workflows, composite actions, and Dependabot offline (jactionlint + shellcheck)"
+run = "jactionlint --profile pedantic"
+
+[tasks."check:actions:online"]
+description = "Audit GitHub Actions workflows and composite actions online (needs GH_TOKEN; weekly in security.yml)"
+run = "jactionlint --online=strict --strict-exit"
+
+[tasks."check:format"]
+alias = "cf"
+description = "Check config and documentation formatting (dprint)"
+run = "dprint check"
+
+[tasks."check:leaks"]
+alias = "cs"
+description = "Scan working-tree files, including untracked files, for leaked secrets"
+# betterleaks 1.10+ loads .betterleaks.toml only when named explicitly.
+run = "betterleaks dir . --config .betterleaks.toml --redact=100 --verbose --no-banner"
+
+[tasks."check:leaks:staged"]
+description = "Scan staged Git changes for leaked secrets"
+run = "betterleaks git --staged --config .betterleaks.toml --redact=100 --verbose --no-banner"
+
+[tasks."check:leaks:full"]
+description = "Scan the complete Git history (weekly in security.yml; needs a full clone)"
+run = "betterleaks git --config .betterleaks.toml --redact=100 --verbose --no-banner"
+
+[tasks."check:tasks"]
+description = "Validate repository task, lockfile, and Git hook definitions"
+output = "summary"
+env = { MISE_LOCKED_SCOPES = "project" }
+run = ["mise tasks validate", "mise lock --check", "lefthook validate"]

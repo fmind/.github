@@ -10,11 +10,15 @@ on:
       mise-version:
         description: Pinned mise version to install
         type: string
-        default: "2026.11.15"
+        default: "2026.12.3"
       timeout-minutes:
         description: Job timeout in minutes
         type: number
-        default: 15
+        default: 30
+      cache:
+        description: Read the shared tool cache (false installs fresh locked scanners)
+        type: boolean
+        default: false
       tools:
         description: Space-separated locked tools to install (empty installs all tools in mise.toml)
         type: string
@@ -32,6 +36,7 @@ defaults:
   run:
     shell: bash
 env:
+  MISE_LOCKED: "1"
   UV_LOCKED: "1"
 jobs:
   scan:
@@ -42,25 +47,25 @@ jobs:
       contents: read
     steps:
       - name: Checkout complete history
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Install mise and security tools
-        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        id: setup
+        uses: $/actions/setup-mise
         with:
           version: ${{ inputs.mise-version }}
-          install_args: --locked ${{ inputs.tools }}
-          cache: true
-          cache_save: ${{ inputs.tools == '' }}
-          cache_key: "{{cache_key_prefix}}-{{platform}}-{{version}}-p{{cache_period}}-${{ hashFiles('mise.lock') }}"
+          tools: ${{ inputs.tools }}
+          cache: ${{ inputs.cache }}
       - name: Scan complete Git history
         run: mise run check:leaks:full
       - name: Audit locked dependencies
-        if: ${{ !cancelled() && inputs.run-network }}
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.setup.outcome == 'success' && inputs.run-network }}
         run: mise run check:network
       - name: Audit workflows online
-        if: ${{ !cancelled() && inputs.run-actions-online }}
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.setup.outcome == 'success' && inputs.run-actions-online }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise run check:actions:online

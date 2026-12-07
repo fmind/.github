@@ -1,6 +1,6 @@
 # Contributing
 
-This default guide applies to every public repository of this account that has no `CONTRIBUTING.md` of its own. A repository's own README, AGENTS.md and contributing guide take precedence.
+This default guide applies to every public repository of this account that has no `CONTRIBUTING.md` of its own. A repository's own README, AGENTS.md, and contributing guide take precedence.
 
 These projects are maintained on a best-effort basis by one person, so small, focused changes are the easiest to review and merge. The maintainer decides scope, architecture, and releases.
 
@@ -8,7 +8,7 @@ These projects are maintained on a best-effort basis by one person, so small, fo
 
 - **Report a vulnerability privately**: follow the [security policy](https://github.com/fmind/.github/blob/main/SECURITY.md); never open a public issue for it.
 - **Open an issue first** for anything larger than a small fix, so we can agree on the approach before you spend time on it.
-- **Search existing issues** before opening a new one, and include versions, steps to reproduce and the observed and expected results.
+- **Search existing issues** before opening a new one, and include versions, steps to reproduce, and the observed and expected results.
 
 ## Propose a change
 
@@ -18,7 +18,7 @@ These projects are maintained on a best-effort basis by one person, so small, fo
 1. Write Conventional Commit messages (`feat:`, `fix:`, `docs:`, `chore:`).
 1. Open a pull request against `main` that explains what changes and why. Pull requests are squash-merged.
 
-Keep secrets, tokens and personal data out of code, commits, issues and logs.
+Keep secrets, tokens, and personal data out of code, commits, issues, and logs.
 
 ## Code of conduct
 
