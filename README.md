@@ -18,7 +18,7 @@ Personal `fmind/*` repositories can reference the composite action and reusable 
 
 | Target                                              | Purpose                                                      | Optional inputs                                                                                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fmind/.github/actions/setup-mise`                  | Install pinned `mise` and locked tools for one job           | `version` (`2026.12.3`), `tools` (`""`), `cache` (`"true"`, disabled on tags/releases/deployments)                                                                    |
+| `fmind/.github/actions/setup-mise`                  | Install pinned `mise` and locked tools for one job           | `version` (`2026.12.6`), `tools` (`""`), `cache` (`"true"`, disabled on tags/releases/deployments)                                                                    |
 | `fmind/.github/.github/workflows/mise-security.yml` | Run full-history leak, dependency, and online workflow scans | `runs-on`, `mise-version` (inherits `setup-mise`), `timeout-minutes` (`30`), `cache` (`false`), `tools` (`""`), `run-network` (`true`), `run-actions-online` (`true`) |
 
 Minimal CI caller example (`.github/workflows/ci.yml`):

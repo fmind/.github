@@ -4,7 +4,7 @@ description: Install the pinned mise and the locked tools one job needs
 inputs:
   version:
     description: Pinned mise version to install
-    default: "2026.12.3"
+    default: "2026.12.6"
   tools:
     description: Space-separated tools to install; empty installs every tool in mise.toml
     default: ""
@@ -18,9 +18,9 @@ runs:
       shell: bash
       run: echo "MISE_LOCKED=1" >> "$GITHUB_ENV"
     - name: Install mise and locked tools
-      uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       with:
-        version: ${{ inputs.version || '2026.12.3' }}
+        version: ${{ inputs.version || '2026.12.6' }}
         install_args: --locked -- ${{ inputs.tools }}
         # Fail closed on tag, release, deployment, or lockfile-less runs so release jobs never read or write shared CI caches.
         cache: ${{ inputs.cache == 'true' && github.ref_type != 'tag' && github.event_name != 'release' && github.event_name != 'deployment' && hashFiles('mise.lock', '.mise.lock', '.config/mise.lock', '.config/mise/mise.lock', '.config/mise/config.lock') != '' }}

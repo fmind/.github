@@ -2,7 +2,7 @@
 # Docs: https://mise.jdx.dev/configuration.html
 
 # Fail early on a mise older than the default pinned in actions/setup-mise/action.yml.
-min_version = "2026.12.3"
+min_version = "2026.12.6"
 
 [settings]
 lockfile = true
@@ -22,9 +22,9 @@ dir = "{{config_root}}"
 
 [tools]
 betterleaks = "1.10.1"
-dprint = "0.66.1"
-jactionlint = "2.7.0"
-lefthook = "2.3.1"
+dprint = "0.66.3"
+jactionlint = "2.7.1"
+lefthook = "2.3.2"
 shellcheck = "0.12.0"
 
 [tasks.all]
