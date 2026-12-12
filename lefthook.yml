@@ -7,10 +7,10 @@ pre-commit:
   jobs:
     - name: format docs and config
       glob: "**/*.{json,jsonc,md,toml,yaml,yml}"
-      run: mise run format:dprint -- {staged_files}
+      run: dprint fmt --allow-no-files -- {staged_files}
       stage_fixed: true
     - name: check leaks (staged)
-      run: mise run check:leaks:staged
+      run: betterleaks git --staged --config .betterleaks.toml --redact=100 --verbose --no-banner
 pre-push:
   jobs:
     - name: check

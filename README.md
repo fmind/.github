@@ -16,10 +16,10 @@ Public repositories under `fmind` inherit these files automatically unless they 
 
 Personal `fmind/*` repositories can reference the composite action and reusable security workflow hosted here instead of duplicating Actions YAML. Pin either by full commit SHA (`@<sha> # vX.Y.Z`) or by exact SemVer tag (`@vX.Y.Z`) when locked in `.github/workflows/actions.lock` via `gh-actions-lock`, using the latest published release tag and its commit SHA:
 
-| Target                                              | Purpose                                                      | Optional inputs                                                                                                                               |
-| --------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fmind/.github/actions/setup-mise`                  | Install pinned `mise` and locked tools for one job           | `version` (`2026.12.3`), `tools` (`""`), `cache` (`"true"`)                                                                                   |
-| `fmind/.github/.github/workflows/mise-security.yml` | Run full-history leak, dependency, and online workflow scans | `runs-on`, `mise-version`, `timeout-minutes` (`30`), `cache` (`false`), `tools` (`""`), `run-network` (`true`), `run-actions-online` (`true`) |
+| Target                                              | Purpose                                                      | Optional inputs                                                                                                                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fmind/.github/actions/setup-mise`                  | Install pinned `mise` and locked tools for one job           | `version` (`2026.12.3`), `tools` (`""`), `cache` (`"true"`, disabled on tags/releases/deployments)                                                                    |
+| `fmind/.github/.github/workflows/mise-security.yml` | Run full-history leak, dependency, and online workflow scans | `runs-on`, `mise-version` (inherits `setup-mise`), `timeout-minutes` (`30`), `cache` (`false`), `tools` (`""`), `run-network` (`true`), `run-actions-online` (`true`) |
 
 Minimal CI caller example (`.github/workflows/ci.yml`):
 
@@ -38,7 +38,6 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 env:
-  MISE_LOCKED: "1"
   UV_LOCKED: "1"
 jobs:
   ci:

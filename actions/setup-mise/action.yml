@@ -9,18 +9,22 @@ inputs:
     description: Space-separated tools to install; empty installs every tool in mise.toml
     default: ""
   cache:
-    description: Read the shared tool cache; pass "false" in release or deploy jobs
+    description: Read the shared tool cache on non-release refs; disabled automatically on tags, releases, deployments, or when "false"
     default: "true"
 runs:
   using: composite
   steps:
+    - name: Enforce locked mise installs
+      shell: bash
+      run: echo "MISE_LOCKED=1" >> "$GITHUB_ENV"
     - name: Install mise and locked tools
       uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
       with:
-        version: ${{ inputs.version }}
+        version: ${{ inputs.version || '2026.12.3' }}
         install_args: --locked -- ${{ inputs.tools }}
-        cache: ${{ inputs.cache }}
-        # Only a full cached install with a lockfile writes the cache so partial, uncached, or pre-checkout jobs never overwrite it.
-        cache_save: ${{ inputs.cache == 'true' && inputs.tools == '' && hashFiles('mise.lock', '.mise.lock', '.config/mise/mise.lock') != '' }}
+        # Fail closed on tag, release, deployment, or lockfile-less runs so release jobs never read or write shared CI caches.
+        cache: ${{ inputs.cache == 'true' && github.ref_type != 'tag' && github.event_name != 'release' && github.event_name != 'deployment' && hashFiles('mise.lock', '.mise.lock', '.config/mise.lock', '.config/mise/mise.lock', '.config/mise/config.lock') != '' }}
+        # Only a full install writes the cache (cache: false above already disables writes).
+        cache_save: ${{ inputs.tools == '' }}
         # Key tools on the lockfile only so task edits in mise.toml do not trigger fresh downloads.
-        cache_key: "{{cache_key_prefix}}-{{platform}}-{{version}}-p{{cache_period}}-${{ hashFiles('mise.lock', '.mise.lock', '.config/mise/mise.lock') }}"
+        cache_key: "{{cache_key_prefix}}-{{platform}}-{{version}}-p{{cache_period}}-${{ hashFiles('mise.lock', '.mise.lock', '.config/mise.lock', '.config/mise/mise.lock', '.config/mise/config.lock') }}"

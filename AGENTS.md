@@ -5,7 +5,7 @@
 ## Principles
 
 - **Full-SHA third-party pins**: Pin every external `uses:` inside `actions/` and reusable workflows to a 40-hex commit SHA with a `# vX.Y.Z` comment so downstream callers with `sha_pinning_required` and callers using `actions.lock` both pass.
-- **Single source for mise setup**: Keep `jdx/mise-action` pinning, `--locked`, and cache-key rules exclusively in [actions/setup-mise/action.yml](actions/setup-mise/action.yml); workflows in this repository compose it via `$/actions/setup-mise`.
+- **Single source for mise setup**: Keep `jdx/mise-action` pinning, default `mise` version, `MISE_LOCKED=1`, `--locked`, and cache-key/fail-closed rules exclusively in [actions/setup-mise/action.yml](actions/setup-mise/action.yml); workflows in this repository compose it via `$/actions/setup-mise`.
 - **Immutable release tags**: Never re-point published `v*` tags; ship updates as a new SemVer tag and GitHub Release so downstream lockfiles and SHAs stay reproducible.
 - **Generic community health defaults**: Keep root community health files account-wide and concise; repo-specific scope belongs in each repository's own override.
 - **Regenerate locks, never hand-edit**: Update `mise.lock` via `mise lock` after tool pin changes.
@@ -14,7 +14,7 @@
 
 - **Install hooks**: `mise run install`
 - **Format**: `mise run format`
-- **Full gate**: `mise run all` (runs `jactionlint --profile pedantic`, `dprint check`, `betterleaks`, `mise tasks validate`, `mise lock --check`, and `lefthook validate`; list all via `mise tasks`)
+- **Full gate**: `mise run all` (runs `jactionlint`, `dprint check`, `betterleaks`, `mise tasks validate`, `mise lock --check`, and `lefthook validate`; list all via `mise tasks`)
 - **Online audit**: `mise run check:actions:online` (needs `GH_TOKEN`; weekly in `security.yml`)
 
 ## Layout

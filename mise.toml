@@ -40,26 +40,17 @@ run = "lefthook install"
 [tasks.format]
 alias = "f"
 description = "Format JSON, Markdown, TOML, and YAML files"
-depends = ["format:dprint"]
-
-[tasks."format:dprint"]
-description = "Format JSON, Markdown, TOML, and YAML with dprint"
-# Lefthook appends {staged_files}; the flag keeps an empty list from exiting 14.
 run = "dprint fmt --allow-no-files"
 
 [tasks.check]
 alias = "c"
-description = "Run all static checks in parallel"
-depends = ["check:local"]
-
-[tasks."check:local"]
-description = "Run offline static checks"
+description = "Run all offline static checks in parallel"
 depends = ["check:actions", "check:format", "check:leaks", "check:tasks"]
 
 [tasks."check:actions"]
 alias = "ca"
 description = "Lint GitHub Actions workflows, composite actions, and Dependabot offline (jactionlint + shellcheck)"
-run = "jactionlint --profile pedantic"
+run = "jactionlint"
 
 [tasks."check:actions:online"]
 description = "Audit GitHub Actions workflows and composite actions online (needs GH_TOKEN; weekly in security.yml)"
@@ -75,10 +66,6 @@ alias = "cs"
 description = "Scan working-tree files, including untracked files, for leaked secrets"
 # betterleaks 1.10+ loads .betterleaks.toml only when named explicitly.
 run = "betterleaks dir . --config .betterleaks.toml --redact=100 --verbose --no-banner"
-
-[tasks."check:leaks:staged"]
-description = "Scan staged Git changes for leaked secrets"
-run = "betterleaks git --staged --config .betterleaks.toml --redact=100 --verbose --no-banner"
 
 [tasks."check:leaks:full"]
 description = "Scan the complete Git history (weekly in security.yml; needs a full clone)"

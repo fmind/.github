@@ -12,8 +12,6 @@ defaults:
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
-env:
-  MISE_LOCKED: "1"
 jobs:
   ci:
     name: Canonical gate
@@ -48,5 +46,14 @@ jobs:
         with:
           tools: jactionlint shellcheck
           cache: false
-      - name: Verify partial toolchain
-        run: mise run check:actions
+      - name: Verify partial toolchain and locked env
+        run: test "$MISE_LOCKED" = "1" && test "$(mise ls --current --installed --json | jq -r 'keys | join(",")')" = "jactionlint,shellcheck" && mise run check:actions
+  mise-security-smoke:
+    name: Reusable security workflow smoke
+    permissions:
+      contents: read
+    uses: $/.github/workflows/mise-security.yml
+    with:
+      tools: betterleaks
+      run-network: false
+      run-actions-online: false

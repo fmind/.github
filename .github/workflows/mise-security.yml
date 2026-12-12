@@ -8,9 +8,9 @@ on:
         type: string
         default: ubuntu-26.04
       mise-version:
-        description: Pinned mise version to install
+        description: Pinned mise version override (empty uses setup-mise's pinned default)
         type: string
-        default: "2026.12.3"
+        default: ""
       timeout-minutes:
         description: Job timeout in minutes
         type: number
@@ -36,7 +36,6 @@ defaults:
   run:
     shell: bash
 env:
-  MISE_LOCKED: "1"
   UV_LOCKED: "1"
 jobs:
   scan:
