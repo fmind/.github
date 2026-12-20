@@ -2,7 +2,7 @@
 # Docs: https://mise.jdx.dev/configuration.html
 
 # Fail early on a mise older than the default pinned in actions/setup-mise/action.yml.
-min_version = "2026.12.6"
+min_version = "2026.12.11"
 
 [settings]
 lockfile = true
