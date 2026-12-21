@@ -44,10 +44,10 @@ jobs:
       - name: Install action linters without cache
         uses: $/actions/setup-mise
         with:
-          tools: jactionlint shellcheck
+          tools: arbitre shellcheck
           cache: false
       - name: Verify partial toolchain and locked env
-        run: test "$MISE_LOCKED" = "1" && test "$(mise ls --current --installed --json | jq -r 'keys | join(",")')" = "jactionlint,shellcheck" && mise run check:actions
+        run: test "$MISE_LOCKED" = "1" && test "$(mise ls --current --installed --json | jq -r 'keys | join(",")')" = "arbitre,shellcheck" && mise run check:actions
   mise-security-smoke:
     name: Reusable security workflow smoke
     permissions:

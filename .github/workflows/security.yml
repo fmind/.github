@@ -15,5 +15,5 @@ jobs:
       contents: read
     uses: $/.github/workflows/mise-security.yml
     with:
-      tools: betterleaks jactionlint shellcheck
+      tools: arbitre betterleaks shellcheck
       run-network: false

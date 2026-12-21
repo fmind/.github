@@ -14,11 +14,11 @@ Public repositories under `fmind` inherit these files automatically unless they 
 
 ## Shared action and reusable workflow
 
-Personal `fmind/*` repositories can reference the composite action and reusable security workflow hosted here instead of duplicating Actions YAML. Pin either by full commit SHA (`@<sha> # vX.Y.Z`) or by exact SemVer tag (`@vX.Y.Z`) when locked in `.github/workflows/actions.lock` via `gh-actions-lock`, using the latest published release tag and its commit SHA:
+Personal `fmind/*` repositories can reference the composite action and reusable security workflow hosted here instead of duplicating Actions YAML. Pin directly to the full commit SHA of the latest published release tag (`@<sha> # vX.Y.Z`), validated by `arbitre` v3:
 
 | Target                                              | Purpose                                                      | Optional inputs                                                                                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fmind/.github/actions/setup-mise`                  | Install pinned `mise` and locked tools for one job           | `version` (`2026.12.11`), `tools` (`""`), `cache` (`"true"`, disabled on tags/releases/deployments)                                                                   |
+| `fmind/.github/actions/setup-mise`                  | Install pinned `mise` and locked tools for one job           | `version` (`2026.12.12`), `tools` (`""`), `cache` (`"true"`, disabled on tags/releases/deployments)                                                                   |
 | `fmind/.github/.github/workflows/mise-security.yml` | Run full-history leak, dependency, and online workflow scans | `runs-on`, `mise-version` (inherits `setup-mise`), `timeout-minutes` (`30`), `cache` (`false`), `tools` (`""`), `run-network` (`true`), `run-actions-online` (`true`) |
 
 Minimal CI caller example (`.github/workflows/ci.yml`):
