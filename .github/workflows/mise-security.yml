@@ -8,7 +8,7 @@ on:
         type: string
         default: ubuntu-26.04
       mise-version:
-        description: Pinned mise version override (empty uses setup-mise's pinned default)
+        description: Optional exact mise version override (empty uses setup-mise floating policy)
         type: string
         default: ""
       timeout-minutes:

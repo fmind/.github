@@ -1,10 +1,13 @@
 # Docs: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
 name: Set up mise
-description: Install the pinned mise and the locked tools one job needs
+description: Install mise and the locked tools one job needs
 inputs:
   version:
-    description: Pinned mise version to install
-    default: "2026.12.12"
+    description: Optional exact mise version override; empty selects the newest signed release meeting min_version and minimum_release_age
+    default: ""
+  minimum_release_age:
+    description: Minimum age for unpinned mise releases (ignored when version is set)
+    default: "2d"
   tools:
     description: Space-separated tools to install; empty installs every tool in mise.toml
     default: ""
@@ -17,14 +20,40 @@ runs:
     - name: Enforce locked mise installs
       shell: bash
       run: echo "MISE_LOCKED=1" >> "$GITHUB_ENV"
+    - name: Read min_version from mise config
+      id: mise_config
+      if: ${{ inputs.version == '' }}
+      shell: bash
+      run: |
+        python3 - <<'PY' >> "$GITHUB_OUTPUT"
+        import os
+        import re
+        import tomllib
+
+        for name in ("mise.toml", ".mise.toml", ".config/mise.toml", ".config/mise/config.toml"):
+            if not os.path.isfile(name):
+                continue
+            with open(name, "rb") as handle:
+                raw = tomllib.load(handle).get("min_version", "")
+            if isinstance(raw, dict):
+                raw = raw.get("hard") or raw.get("soft") or ""
+            if raw:
+                version = str(raw).strip()
+                if not re.fullmatch(r"[0-9A-Za-z._+-]+", version):
+                    raise SystemExit(f"Invalid min_version in {name}: {version!r}")
+                print(f"min_version={version}")
+                break
+        PY
     - name: Install mise and locked tools
       uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
       with:
-        version: ${{ inputs.version || '2026.12.12' }}
+        version: ${{ inputs.version }}
+        min_version: ${{ steps.mise_config.outputs.min_version }}
+        minimum_release_age: ${{ inputs.minimum_release_age || '2d' }}
         install_args: --locked -- ${{ inputs.tools }}
         # Fail closed on tag, release, deployment, or lockfile-less runs so release jobs never read or write shared CI caches.
         cache: ${{ inputs.cache == 'true' && github.ref_type != 'tag' && github.event_name != 'release' && github.event_name != 'deployment' && hashFiles('mise.lock', '.mise.lock', '.config/mise.lock', '.config/mise/mise.lock', '.config/mise/config.lock') != '' }}
         # Only a full install writes the cache (cache: false above already disables writes).
         cache_save: ${{ inputs.tools == '' }}
         # Key tools on the lockfile only so task edits in mise.toml do not trigger fresh downloads.
-        cache_key: "{{cache_key_prefix}}-{{platform}}-{{version}}-p{{cache_period}}-${{ hashFiles('mise.lock', '.mise.lock', '.config/mise.lock', '.config/mise/mise.lock', '.config/mise/config.lock') }}"
+        cache_key: "{{cache_key_prefix}}-{{platform}}-{{#if version}}{{version}}-{{/if}}p{{cache_period}}-${{ hashFiles('mise.lock', '.mise.lock', '.config/mise.lock', '.config/mise/mise.lock', '.config/mise/config.lock') }}"
