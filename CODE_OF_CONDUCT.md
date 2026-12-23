@@ -33,7 +33,7 @@ The following conduct, including threats or promotion of it, is not acceptable:
 
 ## Reporting an issue
 
-This default Code of Conduct applies to every public repository of this account that has no `CODE_OF_CONDUCT.md` of its own. Not every disagreement is a Code of Conduct violation. If an incident may be one, report it privately through the affected repository's **Security** tab (**Report a vulnerability**) or write to [contact@fmind.dev](mailto:contact@fmind.dev); conduct reports are explicitly accepted there even when no software vulnerability is involved. Do not open a public issue containing personal or sensitive details.
+This default Code of Conduct applies to every public repository of this account that has no `CODE_OF_CONDUCT.md` of its own. Not every disagreement is a Code of Conduct violation. If an incident may be one, report it privately through the affected repository's **Security** tab (**Report a vulnerability**) or write to [github@fmind.dev](mailto:github@fmind.dev); conduct reports are explicitly accepted there even when no software vulnerability is involved. Do not open a public issue containing personal or sensitive details.
 
 Reports will be reviewed as promptly and fairly as practical. Relevant messages, logs, or witness accounts may be requested. Safety and confidentiality take priority; investigation and enforcement happen privately unless the affected people agree that a broader communication is useful. The maintainer must recuse themself from a report involving their own conduct when another suitable reviewer is available.
 

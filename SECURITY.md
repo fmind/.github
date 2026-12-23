@@ -4,7 +4,7 @@ This default policy applies to every public repository of this account that has 
 
 ## Reporting a vulnerability
 
-Report privately through GitHub private vulnerability reporting: open the affected repository's **Security** tab and choose **Report a vulnerability**. You can also write to [contact@fmind.dev](mailto:contact@fmind.dev), the contact address published on [fmind.dev](https://www.fmind.dev/).
+Report privately through GitHub private vulnerability reporting: open the affected repository's **Security** tab and choose **Report a vulnerability**. You can also write to [github@fmind.dev](mailto:github@fmind.dev).
 
 Include the affected version or commit, the impact, and a minimal reproduction with sensitive data removed. Do not open a public issue for an undisclosed vulnerability, and never include secrets or tokens in a report.
 
