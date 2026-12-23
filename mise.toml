@@ -1,7 +1,7 @@
 # :schema https://mise.jdx.dev/schema/mise.json
 # Docs: https://mise.jdx.dev/configuration.html
 
-# Floor read by actions/setup-mise/action.yml; raise only for required features or CVEs.
+# Minimum mise version enforced locally and in CI; raise only for required features or CVEs.
 min_version = "2026.12.12"
 
 [settings]
