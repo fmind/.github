@@ -1,10 +1,12 @@
 # .github
 
-Default community health files for public [fmind](https://github.com/fmind) repositories. A repository's own community health file takes precedence.
+[![CI](https://github.com/fmind/.github/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fmind/.github/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-174EA6)](LICENSE)
+
+Default community health files for public [fmind](https://github.com/fmind) repositories. A repository's own file takes precedence.
 
 ## Community health defaults
 
-Public repositories under `fmind` inherit these files automatically unless they provide a local override:
+Public repositories under `fmind` inherit these files automatically:
 
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): Contributor Covenant 3.0.
 - [CONTRIBUTING.md](CONTRIBUTING.md): Default contribution flow and Conventional Commits guide.
@@ -12,15 +14,11 @@ Public repositories under `fmind` inherit these files automatically unless they 
 - [PULL_REQUEST_TEMPLATE.md](PULL_REQUEST_TEMPLATE.md): Default pull request checklist.
 - [SECURITY.md](SECURITY.md): Private vulnerability reporting and supported versions policy.
 
-## CI workflows
-
-The former `setup-mise` composite action and `mise-security.yml` reusable workflow have been retired in favor of calling upstream `jdx/mise-action` directly with explicit `min_version`, `minimum_release_age`, `install_args: --locked`, and cache settings in each repository.
-
 ## Development
 
 ```bash
 mise run install  # install local Git hooks
-mise run all      # lint workflows, check formatting, scan secrets, validate tasks
+mise run all      # lint workflows, check formatting and links, scan secrets, validate tasks
 mise run format   # format Markdown, JSON, TOML, and YAML
 ```
 

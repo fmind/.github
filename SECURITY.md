@@ -12,4 +12,4 @@ Include the affected version or commit, the impact, and a minimal reproduction w
 
 Only the latest release, or the default branch of a project without releases, receives security fixes. Archived repositories receive none.
 
-These projects are maintained on a best-effort basis; there is no response-time commitment.
+These projects are maintained on a best-effort basis, with no response-time commitment.
