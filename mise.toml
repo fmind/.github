@@ -7,68 +7,49 @@ min_version = "2026.12.12"
 [settings]
 lockfile = true
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
+locked_require_checksum = true
 minimum_release_age = "2d"
+# Preserve child output; MISE_TASK_QUIET=false restores execution messages.
+task.quiet = true
+task.run_auto_install = false
 
 [tool_config]
 locked = true
-
-[settings.task]
-run_auto_install = false
-# Preserve child output; MISE_TASK_QUIET=false restores execution messages.
-quiet = true
 
 [task_config]
 dir = "{{config_root}}"
 
 [tools]
+arbitre = "3.1.0"
 betterleaks = "2.0.3"
-dprint = "0.66.3"
-arbitre = "3.0.0"
-lefthook = "2.3.2"
-# Used implicitly by arbitre (check:actions) to lint workflow run: scripts.
+dprint = "0.67.1"
+lefthook = "2.3.3"
+lychee = "0.24.2"
+# Used implicitly by arbitre (check) to lint workflow run: scripts.
 shellcheck = "0.12.0"
 
 [tasks.all]
 description = "Run all static checks without modifying files"
 depends = ["check"]
 
-[tasks.install]
-description = "Install local Git hooks"
-run = "lefthook install"
+[tasks.check]
+description = "Run all offline static checks"
+output = "summary"
+run = [
+  "mise lock --check",
+  "mise tasks validate",
+  "lefthook validate",
+  "dprint check",
+  "lychee --offline --include-fragments --no-progress --extensions md .",
+  "arbitre --strict-exit",
+  "betterleaks config check --config .betterleaks.toml",
+  "betterleaks fs . --config .betterleaks.toml --redact=100 --no-banner",
+]
 
 [tasks.format]
 description = "Format JSON, Markdown, TOML, and YAML files"
 run = "dprint fmt --allow-no-files"
 
-[tasks.check]
-description = "Run all offline static checks in parallel"
-depends = ["check:actions", "check:format", "check:leaks", "check:tasks"]
-
-[tasks."check:actions"]
-description = "Lint GitHub Actions workflows, composite actions, and Dependabot offline (arbitre + shellcheck)"
-run = "arbitre --strict-exit"
-
-[tasks."check:actions:online"]
-description = "Audit GitHub Actions workflows and composite actions online (needs GH_TOKEN; weekly in security.yml)"
-run = "arbitre --online=strict --strict-exit"
-
-[tasks."check:format"]
-description = "Check config and documentation formatting (dprint)"
-run = "dprint check"
-
-[tasks."check:leaks"]
-description = "Scan working-tree files, including untracked files, for leaked secrets"
-run = [
-  "betterleaks config check --config .betterleaks.toml",
-  "betterleaks fs . --config .betterleaks.toml --redact=100 --no-banner",
-]
-
-[tasks."check:leaks:full"]
-description = "Scan the complete Git history (weekly in security.yml; needs a full clone)"
-run = "betterleaks git --config .betterleaks.toml --redact=100 --no-banner"
-
-[tasks."check:tasks"]
-description = "Validate repository task, lockfile, and Git hook definitions"
-output = "summary"
-env = { MISE_LOCKED_SCOPES = "project" }
-run = ["mise tasks validate", "mise lock --check", "lefthook validate"]
+[tasks.install]
+description = "Install local Git hooks"
+run = "lefthook install"
