@@ -4,12 +4,10 @@ This default policy applies to every public repository of this account that has 
 
 ## Reporting a vulnerability
 
-Report privately through GitHub private vulnerability reporting: open the affected repository's **Security** tab and choose **Report a vulnerability**. You can also write to [github@fmind.dev](mailto:github@fmind.dev).
+Report privately from the affected repository's **Security** tab using **Report a vulnerability** (where enabled), or write to [github@fmind.dev](mailto:github@fmind.dev). These projects are maintained on a best-effort basis, with no response-time commitment.
 
-Include the affected version or commit, the impact, and a minimal reproduction with sensitive data removed. Do not open a public issue for an undisclosed vulnerability, and never include secrets or tokens in a report.
+Include the affected version or commit, the impact, and a minimal reproduction with secrets, tokens, and sensitive data removed. Do not open a public issue for an undisclosed vulnerability.
 
 ## Supported versions
 
 Only the latest release, or the default branch of a project without releases, receives security fixes. Archived repositories receive none.
-
-These projects are maintained on a best-effort basis, with no response-time commitment.

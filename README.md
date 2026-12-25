@@ -18,10 +18,10 @@ Public repositories under `fmind` inherit these files automatically:
 
 ```bash
 mise run install  # install local Git hooks
-mise run all      # lint workflows, check formatting and links, scan secrets, validate tasks
+mise run all      # lint workflows, check formatting, spelling, and links, scan secrets, validate tasks
 mise run format   # format Markdown, JSON, TOML, and YAML
 ```
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) (licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).

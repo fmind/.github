@@ -43,7 +43,7 @@ Safety and confidentiality take priority. Investigation and enforcement happen p
 
 ## Addressing and repairing harm
 
-The response depends on impact, context, and prior behavior. Lower steps may be skipped for a serious incident.
+The response depends on impact, context, and prior behavior.
 
 1. **Warning:** a private written warning, with clarification of expectations and an appropriate repair such as an apology or acknowledgement of responsibility.
 1. **Temporarily limited activities:** a time-limited restriction on particular channels or interactions, with clear conditions for return.
@@ -58,4 +58,4 @@ This Code of Conduct applies in all project spaces and when someone officially r
 
 ## Attribution
 
-This Code of Conduct is adapted from the [Contributor Covenant, version 3.0](https://www.contributor-covenant.org/version/3/0/), stewarded by the Organization for Ethical Source and licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+This Code of Conduct is abridged and adapted for these repositories from the [Contributor Covenant, version 3.0](https://www.contributor-covenant.org/version/3/0/), stewarded by the Organization for Ethical Source, and is itself licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

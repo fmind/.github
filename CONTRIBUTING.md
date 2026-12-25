@@ -15,8 +15,8 @@ These projects are maintained on a best-effort basis by one person, so small, fo
 1. Fork the repository and create a branch named `<type>/<slug>`, where `<type>` is a [Conventional Commits](https://www.conventionalcommits.org) type, such as `fix/broken-link`.
 1. Follow the setup and checks documented in the repository's README or AGENTS.md, and make sure they pass locally.
 1. Update the documentation and tests affected by your change.
-1. Use a [Conventional Commits](https://www.conventionalcommits.org) pull request title (such as `feat:`, `fix:`, `docs:`, `chore:`) and commit messages.
-1. Open a pull request against the default branch (`main`) that explains what changes and why. Pull requests are squash-merged using the pull request title and body.
+1. Use a [Conventional Commits](https://www.conventionalcommits.org) pull request title (such as `feat:`, `fix:`, `docs:`, `chore:`).
+1. Open a pull request against the repository's default branch that explains what changes and why. Pull requests are squash-merged using the pull request title and body.
 
 Keep secrets, tokens, and personal data out of code, commits, issues, and logs.
 
