@@ -43,8 +43,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: arbitre --online=strict
-      - name: Audit Markdown and YAML links online
+      - name: Audit Markdown and config links online
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.setup.outcome == 'success' }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: lychee --hidden --exclude-path '^\.git/' --include-fragments --no-progress --max-concurrency 4 --retry-wait-time 5 --timeout 20 --max-retries 5 --extensions md,yml,yaml .
+        run: lychee --hidden --exclude-path '^\.git/' --include-fragments=full --no-progress --max-concurrency 4 --retry-wait-time 5 --timeout 20 --max-retries 5 --extensions md,yml,yaml,toml,jsonc .

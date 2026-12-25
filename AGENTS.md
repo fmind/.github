@@ -13,7 +13,7 @@
 
 - **Install hooks**: `mise run install`
 - **Format**: `mise run format`
-- **Full gate**: `mise run all` (runs `mise lock --check`, `mise tasks validate`, `lefthook validate`, `dprint check`, `typos`, offline `lychee`, `arbitre`, and `betterleaks`. List all tasks via `mise tasks`)
+- **Full gate**: `mise run all` (runs `mise lock --check`, `mise tasks validate`, `lefthook validate`, `dprint check`, `typos`, offline `lychee` and inherited-link guard, `arbitre`, and `betterleaks`. List all tasks via `mise tasks`)
 - **Weekly online audits**: `arbitre --online=strict` (needs `GH_TOKEN`) and online `lychee` (needs `GITHUB_TOKEN`), automated in `.github/workflows/security.yml`.
 
 ## Layout
@@ -24,4 +24,4 @@
 
 ## Gotchas
 
-- **Inherited cross-repo links**: Keep absolute `github.com/fmind/.github` URLs in `CONTRIBUTING.md` because GitHub renders that file inside other repositories where relative paths 404.
+- **Inherited cross-repo links**: Keep absolute `github.com/fmind/.github` URLs in all inherited Markdown files (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `PULL_REQUEST_TEMPLATE.md`, `SECURITY.md`) because GitHub renders them inside downstream repositories where relative paths 404 (`mise run check` rejects relative links in those files).
