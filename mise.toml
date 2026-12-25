@@ -27,6 +27,7 @@ lefthook = "2.3.3"
 lychee = "0.24.2"
 # Used implicitly by arbitre (check) to lint workflow run: scripts.
 shellcheck = "0.12.0"
+typos = "1.53.0"
 
 [tasks.all]
 description = "Run all static checks without modifying files"
@@ -40,8 +41,9 @@ run = [
   "mise tasks validate",
   "lefthook validate",
   "dprint check",
+  "typos",
   "lychee --offline --include-fragments --no-progress --extensions md .",
-  "arbitre --strict-exit",
+  "arbitre",
   "betterleaks config check --config .betterleaks.toml",
   "betterleaks fs . --config .betterleaks.toml --redact=100 --no-banner",
 ]

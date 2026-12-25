@@ -13,8 +13,8 @@
 
 - **Install hooks**: `mise run install`
 - **Format**: `mise run format`
-- **Full gate**: `mise run all` (runs `mise lock --check`, `mise tasks validate`, `lefthook validate`, `dprint check`, offline `lychee`, `arbitre`, and `betterleaks`. List all tasks via `mise tasks`)
-- **Weekly online audits**: `arbitre --online=strict --strict-exit` (needs `GH_TOKEN`) and online `lychee` (needs `GITHUB_TOKEN`), automated in `.github/workflows/security.yml`.
+- **Full gate**: `mise run all` (runs `mise lock --check`, `mise tasks validate`, `lefthook validate`, `dprint check`, `typos`, offline `lychee`, `arbitre`, and `betterleaks`. List all tasks via `mise tasks`)
+- **Weekly online audits**: `arbitre --online=strict` (needs `GH_TOKEN`) and online `lychee` (needs `GITHUB_TOKEN`), automated in `.github/workflows/security.yml`.
 
 ## Layout
 
