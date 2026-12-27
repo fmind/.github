@@ -38,13 +38,9 @@ jobs:
           cache: false
       - name: Scan complete Git history
         run: betterleaks git --config .betterleaks.toml --redact=100 --no-banner
-      - name: Audit workflows online
+      - name: Run online security audit
         if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.setup.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: arbitre --online=strict
-      - name: Audit Markdown and config links online
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' && steps.setup.outcome == 'success' }}
-        env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: lychee --hidden --exclude-path '^\.git/' --include-fragments=full --no-progress --max-concurrency 4 --retry-wait-time 5 --timeout 20 --max-retries 5 --extensions md,yml,yaml,toml,jsonc .
+        run: mise run secure
