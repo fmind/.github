@@ -35,11 +35,11 @@ The following conduct, including threats or promotion of it, is not acceptable:
 
 ## Reporting an issue
 
-Not every disagreement is a Code of Conduct violation. If an incident may be one, report it privately to [github@fmind.dev](mailto:github@fmind.dev). Do not open a public issue containing personal or sensitive details.
+Not every disagreement is a Code of Conduct violation. If an incident may be one, report it privately to [github@fmind.dev](mailto:github@fmind.dev) with the repository name and relevant context. Do not open a public issue containing personal or sensitive details.
 
 Reports will be reviewed as promptly and fairly as practical. Relevant messages, logs, or witness accounts may be requested.
 
-Safety and confidentiality take priority. Investigation and enforcement happen privately unless the affected people agree that a broader communication is useful. On repositories with multiple maintainers, a maintainer involved in a report recuses themself.
+Safety and confidentiality take priority. Investigation and enforcement happen privately unless the affected people agree that a broader communication is useful. Reports sent to [github@fmind.dev](mailto:github@fmind.dev) go directly to the account owner, so solo-maintained repositories have no separate escalation tier. On repositories with multiple maintainers, a maintainer involved in a report recuses themself.
 
 ## Addressing and repairing harm
 

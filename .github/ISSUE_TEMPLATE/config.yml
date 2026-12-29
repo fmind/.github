@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://www.schemastore.org/github-issue-config.json
+# Docs: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/fmind/.github/blob/main/SECURITY.md
+    about: Report vulnerabilities privately through the repository's Security tab or by email instead of opening a public issue.

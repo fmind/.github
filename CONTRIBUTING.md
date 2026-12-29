@@ -1,6 +1,6 @@
 # Contributing
 
-This default guide applies to every public repository of this account that has no `CONTRIBUTING.md` of its own. A repository's own README, AGENTS.md, and policy files take precedence.
+This default guide applies to every public repository of this account that has no `CONTRIBUTING.md` of its own. A repository's own README and policy files take precedence.
 
 These projects are maintained on a best-effort basis by one person, so small, focused changes are the easiest to review and merge. The maintainer decides scope, architecture, and releases.
 
@@ -12,13 +12,14 @@ These projects are maintained on a best-effort basis by one person, so small, fo
 
 ## Propose a change
 
-1. Fork the repository and create a branch named `<type>/<slug>`, where `<type>` is a [Conventional Commits](https://www.conventionalcommits.org) type, such as `fix/broken-link`.
-1. Follow the setup and checks documented in the repository's README or AGENTS.md, and make sure they pass locally.
+1. Fork the repository and create a branch for your change.
+1. Follow the setup and checks documented in the repository's README, and make sure they pass locally.
 1. Update the documentation and tests affected by your change.
-1. Use a [Conventional Commits](https://www.conventionalcommits.org) pull request title (such as `feat:`, `fix:`, `docs:`, `chore:`).
-1. Open a pull request against the repository's default branch that explains what changes and why. Pull requests are squash-merged using the pull request title and body.
+1. Open a pull request against the repository's default branch with a [Conventional Commits](https://www.conventionalcommits.org) title (such as `feat:`, `fix:`, `docs:`, `chore:`) explaining what changed and why. Pull requests are squash-merged using the pull request title and body.
 
-Keep secrets, tokens, and personal data out of code, commits, issues, and logs.
+If you use AI tools, you remain responsible for understanding, testing, and reviewing every change you submit. Keep secrets, tokens, and personal data out of code, commits, issues, and logs.
+
+By opening a pull request, you agree that your contribution is licensed under the repository's license.
 
 ## Code of conduct
 

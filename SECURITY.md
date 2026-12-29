@@ -4,9 +4,9 @@ This default policy applies to every public repository of this account that has 
 
 ## Reporting a vulnerability
 
-Report privately from the affected repository's **Security** tab using **Report a vulnerability** (where enabled), or write to [github@fmind.dev](mailto:github@fmind.dev). These projects are maintained on a best-effort basis, with no response-time commitment.
+Report privately from the affected repository's **Security** tab using **Report a vulnerability** (where enabled), or write to [github@fmind.dev](mailto:github@fmind.dev). These projects are maintained on a best-effort basis, with no response-time commitment and no bug bounty program.
 
-Include the affected version or commit, the impact, and a minimal reproduction with secrets, tokens, and sensitive data removed. Do not open a public issue for an undisclosed vulnerability.
+Include the affected repository, version or commit, impact, and a minimal reproduction with secrets, tokens, and sensitive data removed. Do not open a public issue for an undisclosed vulnerability.
 
 ## Supported versions
 
