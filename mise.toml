@@ -5,6 +5,7 @@
 min_version = "2026.12.12"
 
 [settings]
+disable_backends = ["asdf"]
 lockfile = true
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
 locked_require_checksum = true
@@ -20,7 +21,7 @@ locked = true
 dir = "{{config_root}}"
 
 [tools]
-arbitre = "3.1.0"
+arbitre = "3.2.0"
 betterleaks = "2.0.3"
 dprint = "0.67.2"
 lefthook = "2.3.3"
@@ -43,7 +44,7 @@ run = [
   "dprint check",
   "typos",
   'lychee --offline --hidden --exclude-path "^\.git/" --include-fragments=full --no-progress --extensions md .',
-  'out="$(lychee --offline --dump --no-progress --root-dir . CODE_OF_CONDUCT.md CONTRIBUTING.md PULL_REQUEST_TEMPLATE.md SECURITY.md)" && { [ -z "$out" ] || { printf "relative links in inherited community health files:\n%s\n" "$out" >&2; exit 1; }; }',
+  'out="$(lychee --offline --dump --no-progress --root-dir . CODE_OF_CONDUCT.md CONTRIBUTING.md PULL_REQUEST_TEMPLATE.md SECURITY.md SUPPORT.md)" && { [ -z "$out" ] || { printf "relative links in inherited community health files:\n%s\n" "$out" >&2; exit 1; }; }',
   "arbitre",
   "betterleaks config check --config .betterleaks.toml",
   "betterleaks fs . --config .betterleaks.toml --redact=100 --no-banner",
@@ -58,9 +59,10 @@ description = "Install local Git hooks"
 run = "lefthook install"
 
 [tasks.secure]
-description = "Audit workflows and Markdown/config links online (weekly in security.yml)"
+description = "Audit locked tools, workflows, and Markdown/config links online (weekly in security.yml)"
 output = "summary"
 run = [
+  "mise audit --no-global",
   "arbitre --online=strict --strict-exit",
   "lychee --hidden --exclude-path '^\\.git/' --include-fragments=full --no-progress --max-concurrency 4 --retry-wait-time 5 --timeout 20 --max-retries 5 --extensions md,yml,yaml,toml,jsonc .",
 ]
