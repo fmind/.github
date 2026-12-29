@@ -26,7 +26,7 @@ Public repositories under `fmind` inherit these files automatically:
 | `mise run all`     | Run offline checks (workflows, formatting, spelling, links, secrets) |
 | `mise run format`  | Format Markdown, JSON, TOML, and YAML                                |
 | `mise run secure`  | Audit locked tools, workflows, and links online                      |
-| `mise run upgrade` | Upgrade pinned mise tools, GitHub Actions SHAs, and dprint plugins   |
+| `mise run upgrade` | Upgrade GitHub Actions SHAs and dprint plugins                       |
 
 ## License
 

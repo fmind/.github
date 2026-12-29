@@ -44,7 +44,7 @@ run = [
   "lefthook validate",
   "dprint check",
   "typos",
-  "vale --no-global --config .vale.ini --output=line README.md AGENTS.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md SUPPORT.md",
+  "vale --no-global --config .vale.ini --output=line README.md AGENTS.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md SUPPORT.md PULL_REQUEST_TEMPLATE.md",
   'lychee --offline --hidden --exclude-path "^\.git/" --include-fragments=full --no-progress --extensions md .',
   'out="$(lychee --offline --dump --no-progress --root-dir . CODE_OF_CONDUCT.md CONTRIBUTING.md PULL_REQUEST_TEMPLATE.md SECURITY.md SUPPORT.md)" && { [ -z "$out" ] || { printf "relative links in inherited community health files:\n%s\n" "$out" >&2; exit 1; }; }',
   "arbitre",

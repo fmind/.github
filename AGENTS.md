@@ -13,7 +13,7 @@
 
 - **Install hooks**: `mise run install`
 - **Format**: `mise run format`
-- **Full offline gate**: `mise run all` (runs locks, tasks, hooks, formatting, spelling, offline and inherited-link checks, `arbitre`, and `betterleaks`, listed in `mise.toml` or `mise tasks`)
+- **Full offline gate**: `mise run all` (runs locks, tasks, hooks, formatting, spelling, Vale, offline and inherited-link checks, `arbitre`, and `betterleaks`, listed in `mise.toml` or `mise tasks`)
 - **Weekly online audit**: `mise run secure` (needs `GH_TOKEN` and `GITHUB_TOKEN`, automated in `.github/workflows/security.yml`)
 - **Upgrade pins**: `mise run upgrade`
 
