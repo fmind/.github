@@ -15,7 +15,7 @@ It stays minimal so downstream repositories inherit consistent policies without 
 
 ## Commands
 
-- **Full offline gate**: `mise run all` (runs `check`: locks, tasks, hooks, formatting, spelling, Vale, offline and inherited links, `arbitre`, and `betterleaks`). List tasks via `mise tasks`.
+- **Full offline gate**: `mise run all` (runs `check`: locks, tasks, hooks, formatting, spelling, offline and inherited links, `arbitre`, and `betterleaks`). List tasks via `mise tasks`.
 - **Format sources**: `mise run format` (formats JSON, Markdown, TOML, and YAML via `dprint`).
 - **Install hooks**: `mise run install` (installs `lefthook` pre-commit and pre-push hooks).
 - **Weekly online audit**: `mise run secure` (needs `GH_TOKEN` and `GITHUB_TOKEN`), automated in [.github/workflows/security.yml](.github/workflows/security.yml).
@@ -26,7 +26,7 @@ It stays minimal so downstream repositories inherit consistent policies without 
 - **Inherited defaults**: Root Markdown files (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `PULL_REQUEST_TEMPLATE.md`, `SECURITY.md`, `SUPPORT.md`), `FUNDING.yml`, and `.github/ISSUE_TEMPLATE/config.yml`.
 - **`.github/`**: Workflows (`workflows/ci.yml`, `workflows/security.yml`), monthly cooldown-gated `dependabot.yml`, and strict `arbitre.yaml`.
 - **Docs & licensing**: User-facing [README.md](README.md) and [LICENSE](LICENSE) (MIT, except CC BY-SA 4.0 for `CODE_OF_CONDUCT.md`).
-- **Tooling configs**: `mise.toml`, `mise.lock`, `lefthook.yml`, `dprint.jsonc`, `.vale.ini`, `.typos.toml`, and `.betterleaks.toml`.
+- **Tooling configs**: `mise.toml`, `mise.lock`, `lefthook.yml`, `dprint.jsonc`, `.typos.toml`, and `.betterleaks.toml`.
 
 ## Gotchas
 
