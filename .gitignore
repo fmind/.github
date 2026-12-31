@@ -2,5 +2,6 @@
 # Preventive local secret and mise override excludes.
 .env*
 !.env.example
+fnox.local.toml
 mise.local.toml
 mise.*.local.toml

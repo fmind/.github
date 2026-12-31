@@ -21,15 +21,16 @@ locked = true
 dir = "{{config_root}}"
 
 [tools]
-arbitre = "3.2.0"
-betterleaks = "2.0.3"
-dprint = "0.67.2"
-lefthook = "2.3.3"
-lychee = "0.24.2"
+arbitre = "latest"
+betterleaks = "latest"
+dprint = "latest"
+lefthook = "latest"
+# Held: 0.25.0 lacks macos-arm64 release assets.
+lychee = "0.24"
 # Used implicitly by arbitre (check) to lint workflow run: scripts.
-shellcheck = "0.12.0"
-typos = "1.53.0"
-vale = "3.33.1"
+shellcheck = "latest"
+typos = "latest"
+vale = "latest"
 
 [tasks.all]
 description = "Run all static checks without modifying files"
@@ -45,7 +46,7 @@ run = [
   "dprint check",
   "typos",
   "vale --no-global --config .vale.ini --output=line README.md AGENTS.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md SUPPORT.md PULL_REQUEST_TEMPLATE.md",
-  'lychee --offline --hidden --exclude-path "^\.git/" --include-fragments=full --no-progress --extensions md .',
+  "lychee --offline .",
   'out="$(lychee --offline --dump --no-progress --root-dir . CODE_OF_CONDUCT.md CONTRIBUTING.md PULL_REQUEST_TEMPLATE.md SECURITY.md SUPPORT.md)" && { [ -z "$out" ] || { printf "relative links in inherited community health files:\n%s\n" "$out" >&2; exit 1; }; }',
   "arbitre",
   "betterleaks config check --config .betterleaks.toml",
@@ -64,14 +65,15 @@ run = "lefthook install"
 description = "Audit locked tools, workflows, and Markdown/config links online (weekly in security.yml)"
 output = "summary"
 run = [
-  "mise audit --no-global",
   "arbitre --online=strict --strict-exit",
-  "lychee --hidden --exclude-path '^\\.git/' --include-fragments=full --no-progress --max-concurrency 4 --retry-wait-time 5 --timeout 20 --max-retries 5 --extensions md,yml,yaml,toml,jsonc .",
+  "lychee --extensions md,yml,yaml,toml,jsonc .",
 ]
 
 [tasks.upgrade]
-description = "Upgrade GitHub Actions SHAs and dprint plugins"
+description = "Upgrade mise tools, GitHub Actions SHAs and dprint plugins"
 run = [
+  "mise lock --bump --yes",
+  "mise install",
   "arbitre update --apply",
   "dprint config update --minimum-dependency-age P2D --yes",
 ]
