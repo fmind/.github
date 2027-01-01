@@ -1,4 +1,4 @@
-# Docs: https://lychee.cli.rs/usage/config/
+# Docs: https://lychee.cli.rs/guides/config/
 extensions = ["md"]
 hidden = true
 include_fragments = "full"

@@ -1,3 +1,2 @@
 # Docs: https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#automatic-filtering
-# Keep generated lockfiles out of default agent and ripgrep searches.
-mise.lock
+*.lock
