@@ -12,11 +12,10 @@ It stays minimal so downstream repositories inherit consistent policies without 
 
 ## Commands
 
-Run `mise tasks` to list all tasks in [mise.toml](mise.toml).
+Run `mise tasks` to list all tasks in [mise.toml](mise.toml) (`install`, `format`, `check`, `all`, `secure`, `upgrade`).
 
-- **Offline gate**: `mise run all` (runs `check`: locks, tasks, hooks, formatting, spelling, offline and inherited links, `arbitre`, and `betterleaks`).
-- **Format & hooks**: `mise run format` formats Markdown, JSON, TOML, and YAML via `dprint`, and `mise run install` installs `lefthook` hooks.
-- **Online audit & upgrades**: `mise run secure` audits workflows and links online (needs `GH_TOKEN` and `GITHUB_TOKEN`, weekly in [security.yml](.github/workflows/security.yml)), and `mise run upgrade` bumps `mise.lock`, GitHub Actions SHAs, and `dprint` plugins.
+- **Offline gate**: `mise run all` runs all offline checks without modifying files.
+- **Online audit**: `mise run secure` requires `GH_TOKEN` and `GITHUB_TOKEN` (runs weekly in [security.yml](.github/workflows/security.yml)).
 
 ## Layout
 

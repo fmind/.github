@@ -4,5 +4,5 @@
 
 ## Verification
 
-- [ ] Local checks and tests pass <!-- List the commands you ran, or note N/A for docs-only changes. -->
+- [ ] Local checks and tests pass <!-- List the commands you ran, or note N/A if the repository defines no checks. -->
 - [ ] Affected documentation updated
