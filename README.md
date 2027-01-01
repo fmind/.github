@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/fmind/.github/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/fmind/.github/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-174EA6)](LICENSE)
 
-Default community health files for public [fmind](https://github.com/fmind) repositories. A repository's own file takes precedence.
+Default community health files for public [fmind](https://github.com/fmind) repositories, served live from `main`.
 
-Defaults are served live from `main`. Tag `v3.0.0` is the final release after retiring custom Actions and reusable workflows.
+A repository's own file takes precedence over these defaults.
 
 ## Community health defaults
 
@@ -20,13 +20,19 @@ Public repositories under `fmind` inherit these files automatically:
 
 ## Development
 
+Requires [mise](https://mise.jdx.dev).
+
 | Task               | Purpose                                                              |
 | :----------------- | :------------------------------------------------------------------- |
 | `mise run install` | Install local Git hooks                                              |
 | `mise run all`     | Run offline checks (workflows, formatting, spelling, links, secrets) |
 | `mise run format`  | Format Markdown, JSON, TOML, and YAML                                |
-| `mise run secure`  | Audit locked tools, workflows, and links online                      |
-| `mise run upgrade` | Upgrade GitHub Actions SHAs and dprint plugins                       |
+| `mise run secure`  | Audit workflows and links online                                     |
+| `mise run upgrade` | Upgrade mise tools, GitHub Actions SHAs, and dprint plugins          |
+
+## Security
+
+Report vulnerabilities privately via the [security policy](https://github.com/fmind/.github/security/policy).
 
 ## License
 
