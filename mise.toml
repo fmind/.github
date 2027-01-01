@@ -43,10 +43,7 @@ run = [
   "dprint check",
   "typos",
   "lychee --offline .",
-  '''
-out="$(lychee --offline --dump --root-dir . CODE_OF_CONDUCT.md CONTRIBUTING.md PULL_REQUEST_TEMPLATE.md SECURITY.md SUPPORT.md)"
-[ -z "$out" ] || { printf "relative links in inherited community health files:\n%s\n" "$out" >&2; exit 1; }
-''',
+  "lychee --offline --root-dir . --remap '^file://.* file:///dev/null/use-absolute-url' CODE_OF_CONDUCT.md CONTRIBUTING.md PULL_REQUEST_TEMPLATE.md SECURITY.md SUPPORT.md",
   "arbitre",
   "betterleaks config check",
   "betterleaks fs . --redact=100 --no-banner",
