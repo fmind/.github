@@ -27,4 +27,3 @@ Run `mise tasks` to list all tasks in [mise.toml](mise.toml) (`install`, `format
 ## Gotchas
 
 - **Inherited cross-repo links**: Keep absolute `github.com/fmind/.github` URLs in all inherited files (including `.github/ISSUE_TEMPLATE/config.yml`) because GitHub renders them inside downstream repos where relative paths 404 (`mise run check` enforces this on the 5 root Markdown files).
-- **Manual `mise` pin in security CI**: `mise run upgrade` does not bump the pinned `jdx/mise-action` `version:` input in [.github/workflows/security.yml](.github/workflows/security.yml), so update it manually alongside `mise.lock`.

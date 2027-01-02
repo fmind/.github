@@ -27,7 +27,7 @@ Requires [mise](https://mise.jdx.dev).
 | `mise run install` | Install local Git hooks                                              |
 | `mise run all`     | Run offline checks (workflows, formatting, spelling, links, secrets) |
 | `mise run format`  | Format Markdown, JSON, TOML, and YAML                                |
-| `mise run secure`  | Audit workflows and links online                                     |
+| `mise run secure`  | Audit mise locks, workflows, and links online                        |
 | `mise run upgrade` | Upgrade mise tools, GitHub Actions SHAs, and dprint plugins          |
 
 ## Security

@@ -4,6 +4,7 @@
 [settings]
 disable_backends = ["asdf"]
 locked_require_checksum = true
+locked_verify_provenance = true
 lockfile = true
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64"]
 minimum_release_age = "2d"
@@ -58,12 +59,13 @@ description = "Install local Git hooks"
 run = "lefthook install"
 
 [tasks.secure]
-description = "Audit workflows and Markdown/config links online (weekly in security.yml)"
+description = "Audit mise locks, workflows, and Markdown/config links online (weekly in security.yml)"
 output = "summary"
 run = [
   { parallel = [
     "arbitre --online=strict --strict-exit",
     "lychee --extensions md,yml,yaml,toml,jsonc .",
+    "mise audit --no-global",
   ] },
 ]
 
